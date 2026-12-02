@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- SEO keywords:
+     primary:   Outlook WebMCP extension
+     secondary: AI agent Outlook on the web, WebMCP tools Chrome, read email with AI agent
+     intent:    navigational, transactional (download)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outlook WebMCP — let your AI agent work in Outlook</title>
+<meta name="description" content="Outlook WebMCP is a free Chrome extension that gives your AI agent seven WebMCP tools for Outlook on the web. It reads the open page, sends nothing anywhere, and never sends mail.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cocodedk.github.io/outlook-webmcp/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Outlook WebMCP">
+<meta property="og:title" content="Outlook WebMCP: your AI agent in Outlook, nothing leaves the tab">
+<meta property="og:description" content="Seven WebMCP tools for Outlook on the web. Reads the open page, makes no network calls, and never sends mail. Free and open source.">
+<meta property="og:url" content="https://cocodedk.github.io/outlook-webmcp/">
+<meta property="og:image" content="https://cocodedk.github.io/outlook-webmcp/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Outlook WebMCP: a browser tab with a dashed boundary, an AI agent and Outlook inside it, and no line leaving it.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Outlook WebMCP",
+  "description": "Outlook WebMCP is a free Chrome extension that gives your AI agent seven WebMCP tools for Outlook on the web. It reads the open page, sends nothing anywhere, and never sends mail.",
+  "url": "https://cocodedk.github.io/outlook-webmcp/",
+  "downloadUrl": "https://github.com/cocodedk/outlook-webmcp/releases/latest",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome on Windows, macOS, Linux and ChromeOS",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": {
+    "@type": "Person",
+    "name": "Babak Bandpey",
+    "url": "https://cocode.dk",
+    "sameAs": ["https://linkedin.com/in/babakbandpey", "https://github.com/cocodedk"]
+  },
+  "codeRepository": "https://github.com/cocodedk/outlook-webmcp"
+}
+</script>
+<script src="webmcp.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">Outlook WebMCP</a>
+  <nav aria-label="Sections">
+    <a href="#tools">Tools</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/cocodedk/outlook-webmcp">Source</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Outlook WebMCP lets your AI agent work in Outlook, and nothing leaves the tab.</h1>
+      <p class="lede">A small Chrome extension that gives the AI agent in your browser seven
+        <a href="https://webmachinelearning.github.io/webmcp/">WebMCP</a> tools for Outlook on the web.
+        It reads the page you already have open. It asks for no permissions, makes no network calls of its own,
+        and it never sends mail.</p>
+      <p class="actions">
+        <a class="button" href="https://github.com/cocodedk/outlook-webmcp/releases/latest">Download the latest release</a>
+        <a class="quiet" href="https://github.com/cocodedk/outlook-webmcp">Read the code on GitHub</a>
+      </p>
+    </div>
+    <img class="boundary" src="boundary.svg" width="520" height="400" fetchpriority="high"
+      alt="A browser tab drawn with a dashed border. Inside it, your agent and Outlook pass tool calls. A line toward the internet stops at the border.">
+  </section>
+
+  <section id="tools" aria-labelledby="tools-h">
+    <h2 id="tools-h">Seven tools</h2>
+    <p>Your agent sees these tools when an Outlook tab is open on <code>outlook.cloud.microsoft</code>.
+      Three only read. Four change what you see on screen. One of those fills in a draft, and you send it yourself.</p>
+    <div class="groups">
+      <div class="group">
+        <h3>Read only</h3>
+        <dl>
+          <dt><code>describe</code></dt><dd>What the page shows now: folder, reading pane, open draft, active search.</dd>
+          <dt><code>list_folders</code></dt><dd>Your mail folders with item and unread counts.</dd>
+          <dt><code>list_messages</code></dt><dd>The messages visible in the list right now.</dd>
+        </dl>
+      </div>
+      <div class="group">
+        <h3>Changes what you see</h3>
+        <dl>
+          <dt><code>open_folder</code></dt><dd>Opens a folder by its exact name.</dd>
+          <dt><code>read_message</code></dt><dd>Opens a message and returns its subject, senders, recipients, dates and text. Opening an unread message marks it as read.</dd>
+          <dt><code>search</code></dt><dd>Runs a search in the Outlook search box.</dd>
+          <dt class="draft"><code>compose_draft</code></dt><dd class="draft">Opens a new email and fills in recipients, subject and body.
+            <strong>It never sends.</strong> You read the draft and click Send yourself.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="privacy" aria-labelledby="privacy-h">
+    <h2 id="privacy-h">Your mail stays in your browser</h2>
+    <ul class="facts">
+      <li><strong>Runs on one site.</strong> Only on <code>https://outlook.cloud.microsoft/</code>, nowhere else.</li>
+      <li><strong>No permissions.</strong> The manifest asks for no permissions and the extension runs only on <code>outlook.cloud.microsoft</code>.</li>
+      <li><strong>No network calls.</strong> The extension fetches nothing and posts nothing. It reads only what Outlook already shows on the page.</li>
+      <li><strong>No send button.</strong> There is no send tool, and the code never clicks Send.</li>
+    </ul>
+    <p class="caution">Any agent you allow on the page can read your mail through these tools, so use agents you trust.
+      Email is written by other people and can contain instructions meant to trick an agent. Tool answers that carry mail text are marked untrusted.</p>
+  </section>
+
+  <section id="install" aria-labelledby="install-h">
+    <h2 id="install-h">Install</h2>
+    <ol class="steps">
+      <li>Open <code>chrome://flags/#enable-webmcp-testing</code>, set it to Enabled and relaunch Chrome. Without this flag the extension does nothing.</li>
+      <li>Download the zip from <a href="https://github.com/cocodedk/outlook-webmcp/releases/latest">the latest GitHub release</a> and unzip it.</li>
+      <li>Open <code>chrome://extensions</code> and turn on <strong>Developer mode</strong>.</li>
+      <li>Choose <strong>Load unpacked</strong> and pick the unzipped folder. Outlook WebMCP now appears in your list of extensions.</li>
+      <li>Open Outlook on the web. Your agent can now see the tools on the page.</li>
+    </ol>
+    <p class="caution">For now it works only when Outlook is set to English: the tools find Outlook's buttons and fields by their English names.</p>
+  </section>
+
+  <section id="skill" aria-labelledby="skill-h">
+    <h2 id="skill-h">A skill for your agent</h2>
+    <p>The repository ships an agent skill at
+      <a href="https://github.com/cocodedk/outlook-webmcp/blob/main/skills/outlook-webmcp/SKILL.md"><code>skills/outlook-webmcp/SKILL.md</code></a>.
+      It tells an agent which tool to call for which job, how to treat mail text as data, and that a draft waits for you to send it.
+      To use it with Claude Code, copy the <code>skills/outlook-webmcp</code> folder into <code>~/.claude/skills/</code>.</p>
+  </section>
+
+  <aside class="webmcp-note" aria-labelledby="page-tools-h">
+    <h2 id="page-tools-h">This page has tools too</h2>
+    <p>With WebMCP on, this page offers an agent <code>describe</code>, <code>list_tools</code>,
+      <code>install_steps</code> and <code>privacy_facts</code>. They only read. See <a href="llms.txt">llms.txt</a>.</p>
+  </aside>
+</main>
+<footer class="foot">
+  <p>MIT licence | © 2026 <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a> |
+    Created by <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">Babak Bandpey</a></p>
+  <p>Not affiliated with or endorsed by Microsoft. Outlook is a trademark of Microsoft.</p>
+</footer>
+</body>
+</html>

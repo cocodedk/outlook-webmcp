@@ -9,6 +9,7 @@
     "build": "esbuild src/content.js --bundle --format=iife --outfile=dist/content.js",
     "test": "vitest run --coverage --reporter=default --reporter=json --outputFile.json=coverage/results.json && node scripts/assert-count.js",
     "proof": "npm run build && node test/e2e/proof.mjs",
+    "prepare": "[ -n \"$CI\" ] || sh scripts/install-hooks.sh || true",
     "lint": "oxlint src test scripts && biome lint src test scripts"
   },
   "devDependencies": {

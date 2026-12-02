@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" role="img" aria-labelledby="t">
+  <title id="t">Everything happens inside the Outlook tab</title>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #1b2a31; }
+    .mono { font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #4c5e66; }
+  </style>
+  <rect x="8" y="8" width="420" height="384" rx="18" fill="#f6f8f8" stroke="#2e6b5e" stroke-width="2.5" stroke-dasharray="9 7"/>
+  <path d="M28 8 v-0 h150 a10 10 0 0 1 10 10 v26 h-176 v-20 a16 16 0 0 1 16 -16z" fill="#dfe6e8"/>
+  <text x="36" y="32" font-size="13">outlook.cloud.microsoft</text>
+  <line x1="8" y1="44" x2="428" y2="44" stroke="#c5d0d3"/>
+  <rect x="36" y="76" width="140" height="64" rx="12" fill="#1b2a31"/>
+  <text x="106" y="114" font-size="16" text-anchor="middle" style="fill:#f6f8f8">Your agent</text>
+  <rect x="260" y="76" width="140" height="64" rx="12" fill="#ffffff" stroke="#1b2a31" stroke-width="1.5"/>
+  <text x="330" y="114" font-size="16" text-anchor="middle">Outlook</text>
+  <g stroke="#2e6b5e" stroke-width="1.5">
+    <line x1="176" y1="100" x2="252" y2="100"/><path d="M246 95 l7 5 -7 5" fill="none"/>
+    <line x1="260" y1="118" x2="184" y2="118"/><path d="M190 113 l-7 5 7 5" fill="none"/>
+  </g>
+  <text class="mono" x="60" y="182">describe</text>
+  <text class="mono" x="60" y="204">list_folders</text>
+  <text class="mono" x="60" y="226">list_messages</text>
+  <text class="mono" x="236" y="182">open_folder</text>
+  <text class="mono" x="236" y="204">read_message</text>
+  <text class="mono" x="236" y="226">search</text>
+  <text class="mono" x="236" y="248" style="fill:#8a5f16">compose_draft</text>
+  <rect x="226" y="260" width="174" height="26" rx="13" fill="none" stroke="#8a5f16" stroke-dasharray="4 3"/>
+  <text x="313" y="278" font-size="12" text-anchor="middle" style="fill:#8a5f16">never sends</text>
+  <line x1="44" y1="164" x2="44" y2="232" stroke="#2e6b5e" stroke-width="3"/>
+  <text x="36" y="340" font-size="14" style="fill:#4c5e66">No permissions. No network calls.</text>
+  <text x="36" y="362" font-size="14" style="fill:#4c5e66">Nothing crosses the dashed line.</text>
+  <g stroke="#4c5e66" stroke-width="1.5" fill="none">
+    <path d="M330 330 C380 330 400 320 418 320"/>
+    <line x1="410" y1="310" x2="426" y2="330" stroke="#1b2a31" stroke-width="2.5"/>
+    <line x1="426" y1="310" x2="410" y2="330" stroke="#1b2a31" stroke-width="2.5"/>
+  </g>
+  <g fill="none" stroke="#9aa9ae" stroke-width="1.5">
+    <path d="M462 300 a18 18 0 0 1 30 -10 a14 14 0 0 1 14 22 h-50 a12 12 0 0 1 6 -12z"/>
+  </g>
+  <text x="484" y="338" font-size="12" text-anchor="middle" style="fill:#4c5e66">internet</text>
+</svg>

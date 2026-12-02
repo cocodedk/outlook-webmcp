@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+MAX_SUBJECT=72
+subject=$(head -n 1 "$1")
+if [ -z "$(printf '%s' "$subject" | tr -d '[:space:]')" ]; then
+  echo "commit-msg: the subject line is empty" >&2
+  exit 1
+fi
+if [ "${#subject}" -gt "$MAX_SUBJECT" ]; then
+  echo "commit-msg: subject is ${#subject} characters, the limit is $MAX_SUBJECT" >&2
+  exit 1
+fi

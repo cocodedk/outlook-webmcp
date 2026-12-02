@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Outlook WebMCP social card</title>
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #e8edee; color: #1b2a31;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    display: grid; grid-template-columns: 1fr 470px; gap: 40px; align-items: center;
+    padding: 0 64px; box-sizing: border-box;
+  }
+  .brand { display: flex; align-items: center; gap: 16px; font: 600 30px "Iowan Old Style", Charter, "Bitstream Charter", Georgia, serif; }
+  h1 { font: 600 58px/1.12 "Iowan Old Style", Charter, "Bitstream Charter", Georgia, serif; margin: 34px 0 24px; letter-spacing: -0.01em; }
+  p { font-size: 25px; line-height: 1.45; color: #4c5e66; margin: 0; max-width: 30ch; }
+  .credit { position: absolute; left: 64px; bottom: 36px; font-size: 19px; color: #4c5e66; }
+  img.boundary { width: 470px; height: auto; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="brand"><img src="favicon.svg" alt="" width="48" height="48">Outlook WebMCP</div>
+    <h1>Your AI agent in Outlook. Nothing leaves the tab.</h1>
+    <p>Seven WebMCP tools for Outlook on the web. No permissions, no network calls, never sends mail.</p>
+  </div>
+  <img class="boundary" src="boundary.svg" alt="" width="520" height="400">
+  <div class="credit">Open source, MIT. Built by Babak Bandpey at Cocode (cocode.dk)</div>
+</body>
+</html>

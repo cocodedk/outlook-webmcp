@@ -1,0 +1,78 @@
+name: Release
+
+# Manual only. Never triggered by tags: the job pushes the tag itself.
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump
+        required: true
+        default: patch
+        type: choice
+        options: [patch, minor, major]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: release-${{ github.repository }}
+  cancel-in-progress: false
+
+env:
+  ZIP: outlook-webmcp.zip
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Only next-version.js decides the tag; with no tag yet it is the manifest version.
+      - name: Plan
+        id: plan
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          git fetch --tags --force
+          tag=$(git tag --list | node scripts/next-version.js "$BUMP" "$(node -p "require('./manifest.json').version")")
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Stamp, test, build and package
+        run: |
+          npm ci
+          node scripts/stamp-version.js "${{ steps.plan.outputs.version }}"
+          npm test
+          npm run build
+          zip -r "$ZIP" manifest.json dist LICENSE README.md
+          unzip -p "$ZIP" manifest.json | grep -q "\"version\": \"${{ steps.plan.outputs.version }}\""
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+        with:
+          subject-path: ${{ env.ZIP }}
+
+      # The tag points at a commit that carries the released version; no branch is pushed.
+      - name: Tag and publish
+        run: |
+          tag="${{ steps.plan.outputs.tag }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --detach
+          git add manifest.json package.json
+          git commit -m "Release $tag"
+          git tag "$tag"
+          git push origin "refs/tags/$tag"
+          gh release create "$tag" "$ZIP" --verify-tag --title "$tag" --generate-notes
