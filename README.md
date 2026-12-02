@@ -3,7 +3,7 @@
 [![CI](https://github.com/cocodedk/outlook-webmcp/actions/workflows/ci.yml/badge.svg)](https://github.com/cocodedk/outlook-webmcp/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/cocodedk/outlook-webmcp)](https://github.com/cocodedk/outlook-webmcp/releases/latest)
 
-**Website:** https://cocodedk.github.io/outlook-webmcp/
+**Website:** https://outlook-webmcp.cocode.dk/
 
 Outlook WebMCP is a free Chrome extension. It gives the AI agent in your browser seven tools for Outlook on the web (`https://outlook.cloud.microsoft/`), so the agent can list folders, read and search mail, and fill in a draft for you. It uses [WebMCP](https://webmachinelearning.github.io/webmcp/), a new browser standard that lets a web page offer tools to an AI agent.
 

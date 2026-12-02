@@ -2,14 +2,14 @@
 
 > A free, open-source (MIT) Chrome extension that gives an AI agent in the browser seven WebMCP tools for Outlook on the web (https://outlook.cloud.microsoft/). It reads the open page, asks for no permissions, runs only on outlook.cloud.microsoft, makes no network calls of its own, and never sends mail. It works only with Outlook set to English.
 
-Site: https://cocodedk.github.io/outlook-webmcp/
+Site: https://outlook-webmcp.cocode.dk/
 Source: https://github.com/cocodedk/outlook-webmcp
 Download: https://github.com/cocodedk/outlook-webmcp/releases/latest
 Agent skill: https://github.com/cocodedk/outlook-webmcp/blob/main/skills/outlook-webmcp/SKILL.md
 
 ## This site has WebMCP tools
 
-The home page (https://cocodedk.github.io/outlook-webmcp/, script webmcp.js) registers these read-only tools through document.modelContext when the browser supports WebMCP:
+The home page (https://outlook-webmcp.cocode.dk/, script webmcp.js) registers these read-only tools through document.modelContext when the browser supports WebMCP:
 
 - describe: says what the page is about and which sections and tools it has.
 - list_tools: lists the seven extension tools below, with one line each.
