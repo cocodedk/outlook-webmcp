@@ -72,7 +72,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --detach
           git add manifest.json package.json
-          git commit -m "Release $tag"
+          # The source may already carry this version; then there is nothing to commit.
+          git diff --cached --quiet || git commit -m "Release $tag"
           git tag "$tag"
           git push origin "refs/tags/$tag"
           gh release create "$tag" "$ZIP" --verify-tag --title "$tag" --generate-notes
