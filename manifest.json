@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Outlook WebMCP",
+  "version": "0.1.0",
+  "minimum_chrome_version": "111",
+  "description": "Gives an AI agent in your browser WebMCP tools for Outlook on the web. Never sends mail.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://outlook.cloud.microsoft/*"
+      ],
+      "js": [
+        "dist/content.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}
