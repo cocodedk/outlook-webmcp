@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # vitest and its coverage plugin must move together, or npm ci fails on the peer range.
+    groups:
+      vitest:
+        patterns: [vitest, "@vitest/*"]
 
   - package-ecosystem: github-actions
     directory: /
