@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "description": "Chrome extension that gives an AI agent WebMCP tools for Outlook on the web. Never sends mail.",
   "scripts": {
     "build": "esbuild src/content.js --bundle --format=iife --outfile=dist/content.js",
